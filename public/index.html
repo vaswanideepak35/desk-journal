@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Desk Journal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f2f4f0;--sf:#fff;--ink:#16201c;--mut:#5d6b64;--ln:#d9dfd9;--ac:#0f5c5a;--acx:#fff;--pf:#1b7f4b;--ls:#b3361f;--am:#b7791f;--tint:#e6efec;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1513;--sf:#18211e;--ink:#e6ece8;--mut:#92a29a;--ln:#2a3731;--ac:#5fc2b8;--acx:#0f1513;--pf:#4cc58a;--ls:#f07a62;--am:#e0a84a;--tint:#1d2b27}}
+:root[data-theme="dark"]{--bg:#0f1513;--sf:#18211e;--ink:#e6ece8;--mut:#92a29a;--ln:#2a3731;--ac:#5fc2b8;--acx:#0f1513;--pf:#4cc58a;--ls:#f07a62;--am:#e0a84a;--tint:#1d2b27}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 60px}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:600;margin:0}
+h1{font-size:30px}h2{font-size:22px;margin-bottom:10px}h3{font-size:17px;margin:18px 0 6px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.seg{display:inline-flex;border:1px solid var(--ln);border-radius:8px;overflow:hidden;background:var(--sf)}
+.seg button{border:0;background:none;color:var(--mut);padding:7px 12px;font:inherit;cursor:pointer}
+.seg button.on{background:var(--ac);color:var(--acx)}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:16px;margin-bottom:14px}
+.bal{font:600 38px Newsreader,Georgia,serif}
+.mut{color:var(--mut);font-size:13px}.pf{color:var(--pf)}.ls{color:var(--ls)}
+.btn{border:1px solid var(--ac);background:var(--ac);color:var(--acx);padding:12px 16px;border-radius:8px;font:600 15px inherit;font-family:inherit;cursor:pointer}
+.btn.alt{background:none;color:var(--ac)}.btn.sm{padding:6px 10px;font-size:13px}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.chip:focus-visible,.drop:focus-visible{outline:2px solid var(--am);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 140px}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--ln);border-radius:7px;background:var(--bg);color:var(--ink);font:inherit}
+textarea{min-height:110px;resize:vertical}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--ac)}
+.chk{display:flex;gap:10px;align-items:center;font-size:15px;color:var(--ink);margin:10px 0}.chk input{flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--ln);background:var(--bg);color:var(--ink);padding:5px 11px;border-radius:99px;cursor:pointer;font:inherit;font-size:14px}
+.chip.on{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+.chip.risk.on{background:var(--ls);border-color:var(--ls);color:#fff}
+.steps{display:flex;gap:6px;margin-bottom:14px}.steps i{flex:1;height:5px;border-radius:3px;background:var(--ln)}.steps i.on{background:var(--ac)}
+.drop{border:1.5px dashed var(--ln);border-radius:9px;padding:16px;text-align:center;color:var(--mut);cursor:pointer;font-size:14px;margin-top:6px}
+.drop:focus,.drop.hot{border-color:var(--ac);background:var(--tint)}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}
+.thumbs img{width:100%;border-radius:7px;border:1px solid var(--ln)}
+.big{font:600 26px Newsreader,Georgia,serif}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.kpi div{background:var(--tint);border-radius:8px;padding:10px 12px}
+.meter{height:10px;background:var(--ln);border-radius:6px;overflow:hidden;margin:6px 0}.meter b{display:block;height:100%;background:var(--pf)}
+.bars .b{display:grid;grid-template-columns:90px 1fr 80px;gap:8px;align-items:center;font-size:13px;margin:5px 0}
+.bars .t{height:12px;background:var(--ln);border-radius:4px;position:relative}.bars .t i{position:absolute;top:0;bottom:0;border-radius:4px}
+.warn{background:color-mix(in srgb,var(--ls) 14%,transparent);border:1px solid var(--ls);color:var(--ink);padding:9px 12px;border-radius:8px;margin:10px 0;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--ln);white-space:nowrap}
+.scroll{overflow-x:auto}
+.foot{display:flex;justify-content:space-between;gap:8px;margin-top:18px}
+.tag{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--tint);color:var(--mut)}
+</style>
+</head>
+<body><div class="wrap" id="app"></div>
+<script>
+const FEEL={"Positive":["Calm","Confident","Focused","Patient","Disciplined","Optimistic","Relaxed","Motivated","Grateful","Excited"],
+"Neutral":["Neutral","Curious","Alert","Uncertain","Hesitant","Bored","Tired","Distracted"],
+"Risky":["FOMO","Revenge","Anxious","Greedy","Fearful","Angry","Frustrated","Impatient","Overconfident","Stressed","Nervous","Euphoric","Regretful","Overwhelmed","Hopeful"]};
+const INST=["Silvermic","CrudeoilM","Stocks","Nifty Options"];
+const LIMIT=800, DAYS=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10), TODAY=iso(new Date());
+const back=n=>{const d=new Date();d.setDate(d.getDate()-n);return iso(d)};
+let S={acct:"trading",share:false,view:"home",deleted:[],pend:[],trading:{cap:null,rules:[],trades:[]},investing:{cap:null,rules:[],trades:[]}};
+let W=null;
+const A=()=>S[S.acct];
+const fmt=n=>(n<0?"−":"")+"₹"+Math.abs(Math.round(n)).toLocaleString("en-IN");
+const money=n=>S.share&&A().cap?((n/A().cap*100).toFixed(2)+"%"):fmt(n);
+const cls=n=>n>=0?"pf":"ls";
+const sorted=()=>[...A().trades].sort((a,b)=>a.date.localeCompare(b.date));
+const bal=()=>A().cap+A().trades.reduce((s,t)=>s+t.net,0);
+const todayLoss=()=>A().trades.filter(t=>t.date===TODAY&&t.net<0).reduce((s,t)=>s-t.net,0);
+function charges(entry,exit,qty){ // illustrative only; editable rates in the real build
+ const to=(entry+exit)*qty;
+ if(S.acct==="trading"){const br=Math.min(20,0.0003*entry*qty)+Math.min(20,0.0003*exit*qty);return{br,tax:0.00025*to}}
+ return{br:0,tax:0.0015*to}}
+function R(){const a=$("#app");a.innerHTML=({home,wiz,dash,detail,auth})[S.view]();if(S.view==="wiz")bindDrops();badge()}
+const $=s=>document.querySelector(s);
+function head(){return `<div class="top"><h1>Desk Journal</h1><div class="row" style="flex:none"><div class="seg" style="flex:none">
+<button class="${S.acct==="trading"?"on":""}" onclick="S.acct='trading';R()">Trading</button><button class="${S.acct==="investing"?"on":""}" onclick="S.acct='investing';R()">Investing / Swing</button></div>
+<label class="chk" style="margin:0;flex:none"><input type="checkbox" ${S.share?"checked":""} onchange="S.share=this.checked;R()"> Share mode</label><span class="tag" id="sync" style="flex:none"></span><button class="btn alt sm" style="flex:none" onclick="signOut()">Sign out</button></div></div>`}
+function home(){
+ const a=A(),has=a.cap!==null,tl=todayLoss(),pct=Math.min(100,tl/LIMIT*100);
+ let h=head()+`<div class="card"><div class="mut">${S.acct==="trading"?"Trading account · Dhan intraday":"Investing account · Kite delivery"}</div>`;
+ if(!has) h+=`<h2>Set your starting capital</h2><label>Initial amount (₹)</label><input id="cap" type="number" inputmode="decimal" placeholder="e.g. 20000"><div style="margin-top:12px"><button class="btn" onclick="const v=+$('#cap').value;if(v>0){A().cap=v;saveAcct().then(R)}">Save capital</button></div></div>`;
+ else h+=`<div class="bal">${S.share?"Hidden":fmt(bal())}</div><div class="mut">Running balance · started with ${S.share?"—":fmt(a.cap)} · ${a.trades.length} trades</div></div>
+ ${DRF?`<div class="card" style="border-color:var(--am)"><b>Unsaved trade in progress</b><div class="mut">${DRF.W.date} · step ${DRF.W.step+1} of 4</div><div class="row" style="margin-top:8px"><button class="btn sm" onclick="resumeW()">Resume</button><button class="btn alt sm" onclick="clearDraft().then(R)">Discard</button></div></div>`:""}<div class="row" style="margin-bottom:14px"><button class="btn" onclick="startW('now')">Start today’s trade</button><button class="btn alt" onclick="startW('past')">Log previous trade</button><button class="btn alt" onclick="S.view='dash';R()">Dashboard</button></div>
+ <div class="card"><h3 style="margin-top:0">Daily loss limit</h3><div class="meter"><b style="width:${pct}%;background:${pct>=100?"var(--ls)":pct>60?"var(--am)":"var(--pf)"}"></b></div>
+ <div class="mut">${S.share?Math.round(pct)+"% of limit used":fmt(tl)+" of "+fmt(LIMIT)+" used today"}${tl>=LIMIT?" · Limit reached. Stop trading for today.":""}</div></div>
+ <div class="card"><h3 style="margin-top:0">Backup</h3><div class="mut">Your journal is stored in this browser only. Export a backup regularly, and use it to move to another device.</div><div class="row" style="margin-top:8px"><button class="btn alt sm" onclick="exportData()">Export backup</button><button class="btn alt sm" onclick="$('#imp').click()">Import backup</button><input id="imp" type="file" accept=".json" hidden onchange="importData(this.files[0])"></div></div>
+ <div class="card"><h3 style="margin-top:0">My rules</h3>${A().rules.map((r,i)=>`<div class="chk">• ${r}</div>`).join("")}
+ <div class="row"><input id="nr" placeholder="Add a rule"><button class="btn alt sm" style="flex:none" onclick="const v=$('#nr').value.trim();if(v){A().rules.push(v);saveAcct().then(R)}">Add rule</button></div></div>`;
+ return h}
+function startW(m){W={mode:m,step:0,date:m==="now"?TODAY:back(1),feel:[],focus:50,planned:false,htf:"",htfI:[],ltf:"",ltfI:[],sl:false,corr:"",corrI:[],
+ inst:"Silvermic",stock:"",custom:"",opt:"Call",dir:"Buy",entry:"",stop:"",tgt:"",qty:1,rr:2,risk:"",price:"",exit:"",followed:false,rulesOk:[]};S.view="wiz";R()}
+function chips(){return Object.entries(FEEL).map(([g,l])=>`<h3>${g}</h3><div class="chips">${l.map(f=>`<button class="chip ${g==="Risky"?"risk":""} ${W.feel.includes(f)?"on":""}" onclick="tg('${f}')">${f}</button>`).join("")}</div>`).join("")}
+function tg(f){const i=W.feel.indexOf(f);i>=0?W.feel.splice(i,1):W.feel.push(f);keep();R()}
+function keep(){clearTimeout(DTM);DTM=setTimeout(()=>saveDraft(),400);document.querySelectorAll("[data-k]").forEach(e=>{W[e.dataset.k]=e.type==="checkbox"?e.checked:(e.type==="number"||e.type==="range")&&e.value!==""?+e.value:e.value})}
+const inp=(k,l,t="number",x="")=>`<label>${l}</label><input data-k="${k}" type="${t}" ${t==="number"?'inputmode="decimal" step="any"':""} value="${W[k]}" oninput="keep();upd()" ${x}>`;
+function zone(k,l){return `<div class="drop" tabindex="0" data-z="${k}">${l||"Click, then paste (Ctrl/Cmd+V) or drop a chart screenshot"}<input type="file" accept="image/*" multiple hidden></div><div class="thumbs" id="th-${k}">${W[k].map(s=>`<img src="${s}" alt="Chart screenshot">`).join("")}</div>`}
+function bindDrops(){document.querySelectorAll(".drop").forEach(d=>{const k=d.dataset.z,f=d.querySelector("input");
+ const add=files=>[...files].filter(x=>x.type.startsWith("image/")).forEach(x=>{const r=new FileReader();r.onload=()=>{W[k].push(r.result);saveDraft();$("#th-"+k).insertAdjacentHTML("beforeend",`<img src="${r.result}" alt="Chart screenshot">`)};r.readAsDataURL(x)});
+ d.onclick=()=>f.click();f.onchange=()=>add(f.files);d.onpaste=e=>add(e.clipboardData.files);
+ d.ondragover=e=>{e.preventDefault();d.classList.add("hot")};d.ondragleave=()=>d.classList.remove("hot");d.ondrop=e=>{e.preventDefault();d.classList.remove("hot");add(e.dataTransfer.files)}})}
+function calc(){const risk=+W.risk||0,rr=+W.rr||0,pot=risk*rr,en=+W.entry,sl=+W.stop,q=+W.qty||0;
+ const per=Math.abs(en-sl)*q;return{risk,pot,per}}
+function upd(){if(W.step===2){const c=calc();$("#pot").textContent=money(c.pot);const w=$("#lw");const over=todayLoss()+c.risk>LIMIT;w.innerHTML=over?`<div class="warn">This risk plus today’s losses (${fmt(todayLoss())}) goes past your ${fmt(LIMIT)} daily limit.</div>`:""}
+ if(W.step===3){const e=exitCalc();$("#ex").innerHTML=e.html}}
+function exitCalc(){const en=+W.entry||0,ex=+W.exit,q=+W.qty||0;if(!ex)return{html:'<span class="mut">Enter an exit price to see P&amp;L.</span>',net:0};
+ const g=(ex-en)*q*(W.dir==="Buy"?1:-1),c=charges(en,ex,q),ch=c.br+c.tax,net=g-ch,nb=bal()+net;
+ return{gross:g,ch,net,html:`<div class="kpi"><div><div class="mut">Gross P&amp;L</div><b class="${cls(g)}">${money(g)}</b></div><div><div class="mut">Brokerage</div><b>${money(-c.br)}</b></div><div><div class="mut">Taxes &amp; fees</div><b>${money(-c.tax)}</b></div><div><div class="mut">Net P&amp;L</div><b class="${cls(net)} big">${money(net)}</b></div><div><div class="mut">New balance</div><b>${S.share?"Hidden":fmt(nb)}</b></div></div>
+ ${net<0&&!W.sl?'<div class="warn">This trade lost money. Mark it as a stop-loss on the journal step and add the corrected trade.</div>':""}`}}
+function wiz(){const s=W.step;let h=head()+`<div class="steps">${[0,1,2,3].map(i=>`<i class="${i<=s?"on":""}"></i>`).join("")}</div>`;
+ if(s===0){h+=`<div class="card"><h2>How are you feeling?</h2>${W.mode==="past"?`<label>Trade date</label><input data-k="date" type="date" value="${W.date}" max="${TODAY}" oninput="keep()">`:""}<div class="mut">Pick every feeling that applies.</div>${chips()}
+ <h3>Focus</h3><div class="big" id="fv">${W.focus}%</div><input data-k="focus" type="range" min="0" max="100" step="10" value="${W.focus}" oninput="keep();$('#fv').textContent=this.value+'%'">
+ <label class="chk"><input data-k="planned" type="checkbox" ${W.planned?"checked":""} onchange="keep()"> I planned this trade before the market opened</label></div>`}
+ if(s===1){h+=`<div class="card"><h2>Journal</h2><h3 style="margin-top:0">What did I see on the higher timeframe that confirmed my side?</h3><textarea data-k="htf" placeholder="Write it in your own words…" oninput="keep()">${W.htf}</textarea>${zone("htfI")}
+ <h3>My trade on the lower timeframe</h3><textarea data-k="ltf" placeholder="Entry setup, trigger, structure…" oninput="keep()">${W.ltf}</textarea>${zone("ltfI")}
+ <label class="chk"><input data-k="sl" type="checkbox" ${W.sl?"checked":""} onchange="keep();R()"> This trade hit my stop-loss</label>
+ ${W.sl?`<h3>Corrected trade</h3><div class="mut">Where should you have entered, exited or sat out?</div><textarea data-k="corr" oninput="keep()">${W.corr}</textarea>${zone("corrI","Paste or drop the corrected chart")}`:""}</div>`}
+ if(s===2){const opts=INST.map(i=>`<option ${W.inst===i?"selected":""}>${i}</option>`).join("")+(W.custom&&!INST.includes(W.custom)?"":"")+`<option value="__c" ${W.inst==="__c"?"selected":""}>Add your own…</option>`;
+ h+=`<div class="card"><h2>Trade markers</h2><label>Instrument</label><select data-k="inst" onchange="keep();R()">${opts}</select>
+ ${W.inst==="Stocks"?`<label>Stock name</label><input data-k="stock" value="${W.stock}" placeholder="e.g. RELIANCE" oninput="keep()">`:""}
+ ${W.inst==="__c"?`<label>Instrument name</label><input data-k="custom" value="${W.custom}" placeholder="e.g. Gold Petal" oninput="keep()">`:""}
+ ${W.inst==="Nifty Options"?`<label>Option type</label><select data-k="opt" onchange="keep()"><option ${W.opt==="Call"?"selected":""}>Call</option><option ${W.opt==="Put"?"selected":""}>Put</option></select>`:""}
+ <div class="row"><div><label>Direction</label><select data-k="dir" onchange="keep()"><option ${W.dir==="Buy"?"selected":""}>Buy</option><option ${W.dir==="Sell"?"selected":""}>Sell</option></select></div><div>${inp("qty","Quantity / lots")}</div></div>
+ <div class="row"><div>${inp("entry","Entry price")}</div><div>${inp("stop","Stop-loss price")}</div><div>${inp("tgt","Target price")}</div></div>
+ <div class="row"><div>${inp("rr","Risk to reward (1 : x)")}</div><div>${inp("risk","Amount risked (₹)")}</div></div>
+ <div id="lw"></div><div class="kpi" style="margin-top:12px"><div><div class="mut">Winning potential</div><b class="big pf" id="pot">${money(calc().pot)}</b></div></div>
+ <label>What price action made me take this trade?</label><textarea data-k="price" oninput="keep()">${W.price}</textarea></div>`}
+ if(s===3){const rl=A().rules.map((r,i)=>`<label class="chk"><input type="checkbox" data-r="${i}" ${W.rulesOk.includes(i)?"checked":""} onchange="W.rulesOk=[...document.querySelectorAll('[data-r]:checked')].map(x=>+x.dataset.r)"> ${r}</label>`).join("");
+ h+=`<div class="card"><h2>Exit</h2>${inp("exit","Exit price")}<div id="ex" style="margin-top:12px">${exitCalc().html}</div>
+ <h3>Rules check</h3>${rl}<label class="chk"><input data-k="followed" type="checkbox" ${W.followed?"checked":""} onchange="keep()"> I followed my plan</label>
+ <div class="mut" style="margin-top:8px">Charges use illustrative ${S.acct==="trading"?"Dhan intraday":"Kite delivery"} rates in this prototype.</div></div>`}
+ h+=`<div class="foot"><button class="btn alt" onclick="${s===0?"S.view='home'":"keep();W.step--"};R()">${s===0?"Cancel":"Back"}</button><button class="btn" onclick="next()">${s===3?"Save trade":"Next"}</button></div>`;return h}
+async function next(){keep();if(W.step<3){W.step++;R();window.scrollTo(0,0);if(W.step===2)upd();return}
+ const e=exitCalc();if(!+W.exit){$("#ex").innerHTML='<div class="warn">Enter an exit price to save this trade.</div>';return}
+ const nm=W.inst==="Stocks"?(W.stock||"Stock"):W.inst==="__c"?(W.custom||"Custom"):W.inst==="Nifty Options"?"Nifty "+W.opt:W.inst;
+ const id=crypto.randomUUID();$("#ex").insertAdjacentHTML("beforeend",'<div class="mut">Saving…</div>');
+ const imgs={};
+ for(const k of ["htfI","ltfI","corrI"]){imgs[k]=[];for(let i=0;i<W[k].length;i++){const fn=`${id}-${k}-${i}.jpg`;await kvSet("img:"+fn,await shrink(W[k][i]));imgs[k].push(fn);S.pend.push(fn)}}
+ const t={id,date:W.date,inst:nm,dir:W.dir,qty:+W.qty,entry:+W.entry,stop:+W.stop,tgt:+W.tgt||null,exit:+W.exit,net:e.net,gross:e.gross,chg:e.ch,risk:+W.risk||0,rr:+W.rr||0,feel:W.feel,focus:W.focus,planned:W.planned,followed:W.followed,sl:W.sl,htf:W.htf,ltf:W.ltf,corr:W.corr,price:W.price,imgs};
+ A().trades.push(t);const ok=await persist();if(ok){await clearDraft();S.msg="Trade saved ✓ "+A().trades.length+" trade(s) in your journal."}S.view="dash";R();window.scrollTo(0,0);
+ if(!ok)alert("Could not save in this browser (private mode or storage full). Export a backup now.")}
+function group(fn){const m={};A().trades.forEach(t=>{const k=fn(t);m[k]=(m[k]||0)+t.net});return m}
+function barsOf(m,order){const ks=order||Object.keys(m),mx=Math.max(1,...ks.map(k=>Math.abs(m[k]||0)));
+ return `<div class="bars">${ks.map(k=>{const v=m[k]||0,w=Math.abs(v)/mx*50;return `<div class="b"><span>${k}</span><div class="t"><i style="${v>=0?`left:50%;width:${w}%;background:var(--pf)`:`right:50%;width:${w}%;background:var(--ls)`}"></i></div><b class="${cls(v)}">${money(v)}</b></div>`}).join("")}</div>`}
+function curve(){const t=sorted();if(!t.length)return"";let b=A().cap;const pts=[b];t.forEach(x=>pts.push(b+=x.net));
+ const mn=Math.min(...pts),mx=Math.max(...pts),W_=600,H=160,px=i=>i/(pts.length-1||1)*W_,py=v=>H-8-(v-mn)/((mx-mn)||1)*(H-16);
+ const d=pts.map((v,i)=>(i?"L":"M")+px(i).toFixed(1)+" "+py(v).toFixed(1)).join("");
+ return `<svg viewBox="0 0 ${W_} ${H}" width="100%" role="img" aria-label="Equity curve"><path d="${d}L${W_} ${H}L0 ${H}Z" fill="var(--tint)"/><path d="${d}" fill="none" stroke="var(--ac)" stroke-width="2.5" stroke-linejoin="round"/></svg>`}
+function dash(){const a=A();if(a.cap===null)return head()+`<div class="card">Set your starting capital on the home screen first.</div><button class="btn" onclick="S.view='home';R()">Home</button>`;
+ const t=sorted(),w=t.filter(x=>x.net>0).length,tot=t.reduce((s,x)=>s+x.net,0),ret=tot/a.cap*100;
+ const byI=group(x=>x.inst),byD=group(x=>DAYS[new Date(x.date+"T00:00").getDay()]);
+ return head()+`${(()=>{const m=S.msg;S.msg="";return m?`<div class="card" style="border-color:var(--pf)">${m}</div>`:""})()}<div class="top"><h2 style="margin:0">Dashboard</h2><button class="btn alt sm" onclick="S.view='home';R()">Home</button></div>
+ <div class="kpi" style="margin-bottom:14px"><div><div class="mut">Win rate</div><b class="big">${t.length?Math.round(w/t.length*100):0}%</b></div><div><div class="mut">Net P&amp;L</div><b class="big ${cls(tot)}">${money(tot)}</b></div><div><div class="mut">Return</div><b class="big ${cls(ret)}">${ret.toFixed(1)}%</b></div><div><div class="mut">Trades</div><b class="big">${t.length}</b></div></div>
+ <div class="card"><h3 style="margin-top:0">Equity curve</h3>${curve()}</div>
+ <div class="card"><h3 style="margin-top:0">P&amp;L by instrument</h3>${barsOf(byI)}</div>
+ <div class="card"><h3 style="margin-top:0">P&amp;L by weekday</h3>${barsOf(byD,["Mon","Tue","Wed","Thu","Fri"])}</div>
+ <div class="card"><h3 style="margin-top:0">Trade log</h3><div class="scroll"><table><tr><th>Date</th><th>Instrument</th><th>Side</th><th>Net P&amp;L</th><th>Plan</th></tr>${[...t].reverse().map(x=>`<tr onclick="openT('${x.id}')" style="cursor:pointer" title="Open journal"><td>${x.date}</td><td>${x.inst}</td><td>${x.dir}</td><td class="${cls(x.net)}">${money(x.net)}</td><td>${x.followed?"Followed":"Broken"}</td></tr>`).join("")}</table></div></div>`}
+let DT=null,DRF=null,DTM=null,PT=null,SYNC="",TOKMEM=null,DU={};
+const esc=s=>String(s||"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const TOK=()=>{if(TOKMEM)return TOKMEM;try{return localStorage.getItem("dj_token")}catch(e){return null}};
+const idb=(mode,fn)=>new Promise(res=>{try{const q=indexedDB.open("deskjournal",1);q.onupgradeneeded=()=>q.result.createObjectStore("kv");q.onerror=()=>res(null);q.onsuccess=()=>{const t=q.result.transaction("kv",mode),st=t.objectStore("kv"),r=fn(st);t.oncomplete=()=>res(r&&r.result!==undefined?r.result:true);t.onerror=t.onabort=()=>res(null)}}catch(e){res(null)}});
+const kvGet=async k=>{const v=await idb("readonly",st=>st.get(k));return v===true?null:v};
+const kvSet=(k,v)=>idb("readwrite",st=>st.put(v,k));
+const saveLocal=()=>kvSet("state",{trading:S.trading,investing:S.investing,acct:S.acct,deleted:S.deleted,pend:S.pend});
+const persist=async()=>{const ok=!!(await saveLocal());schedPush();return ok};
+const saveAcct=()=>persist();
+const saveDraft=()=>W&&S.view==="wiz"?kvSet("draft",{W:W,acct:S.acct}):null;
+const clearDraft=()=>{DRF=null;return idb("readwrite",st=>st.delete("draft"))};
+function resumeW(){W=DRF.W;S.acct=DRF.acct||S.acct;S.view="wiz";R()}
+const shrink=d=>new Promise(res=>{const i=new Image();i.onerror=()=>res(d);i.onload=()=>{const sc=Math.min(1,1400/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*sc);c.height=Math.round(i.height*sc);c.getContext("2d").drawImage(i,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",0.75))};i.src=d});
+async function api(path,opt={}){const r=await fetch(path,{...opt,headers:{...(opt.headers||{}),Authorization:"Bearer "+TOK()}});if(r.status===401){try{localStorage.removeItem("dj_token")}catch(e){}TOKMEM=null;S.view="auth";R();throw new Error("auth")}return r}
+function badge(){const e=$("#sync");if(e)e.textContent=({busy:"☁ Syncing…",ok:"☁ Synced",err:"☁ Offline, will retry"})[SYNC]||""}
+function schedPush(){if(!TOK())return;clearTimeout(PT);PT=setTimeout(syncNow,700)}
+function mergeIn(rm){S.deleted=[...new Set([...(S.deleted||[]),...(rm.deleted||[])])];
+ ["trading","investing"].forEach(k=>{const L=S[k],Rm=rm[k]||{};if(L.cap===null&&Rm.cap!=null)L.cap=Rm.cap;L.rules=[...new Set([...(L.rules||[]),...(Rm.rules||[])])];
+  const m=new Map();(Rm.trades||[]).forEach(t=>m.set(t.id,t));(L.trades||[]).forEach(t=>m.set(t.id,t));L.trades=[...m.values()].filter(t=>!S.deleted.includes(t.id))})}
+async function migrateImgs(){let ch=false;for(const k of ["trading","investing"])for(const t of S[k].trades)for(const key of Object.keys(t.imgs||{}))for(let i=0;i<t.imgs[key].length;i++){const v=t.imgs[key][i];if(typeof v==="string"&&v.startsWith("data:")){const n=`${t.id}-${key}-${i}.jpg`;await kvSet("img:"+n,await shrink(v));t.imgs[key][i]=n;S.pend.push(n);ch=true}}if(ch)await saveLocal()}
+async function uploadPending(){const left=[];for(const n of S.pend||[]){const d=await kvGet("img:"+n);if(!d)continue;try{const b=d instanceof Blob?d:await (await fetch(d)).blob();const r=await api("/api/image?name="+encodeURIComponent(n),{method:"POST",headers:{"Content-Type":"application/octet-stream"},body:b});if(!r.ok)left.push(n)}catch(e){if(e.message==="auth")throw e;left.push(n)}}S.pend=left;await saveLocal()}
+let syncing=false;
+async function syncNow(){if(!TOK()||syncing)return;syncing=true;SYNC="busy";badge();
+ try{await migrateImgs();await uploadPending();const r=await api("/api/data");if(!r.ok)throw 0;const j=await r.json();if(j.state)mergeIn(j.state);await saveLocal();
+  const p=await api("/api/data",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({state:{trading:S.trading,investing:S.investing,deleted:S.deleted}})});if(!p.ok)throw 0;SYNC=S.pend.length?"err":"ok"}
+ catch(e){SYNC=e&&e.message==="auth"?"":"err"}
+ syncing=false;badge();if(S.view==="home"||S.view==="dash")R()}
+function auth(){return `<div class="card" style="margin-top:10vh"><h1>Desk Journal</h1><div class="mut">Sign in to your journal.</div><label>Username</label><input id="lu" autocomplete="username"><label>Password</label><input id="lp" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()"><div id="am" class="mut" style="margin-top:8px"></div><div style="margin-top:12px"><button class="btn" onclick="login()">Sign in</button></div></div>`}
+async function login(){const m=$("#am");m.textContent="Signing in…";
+ try{const r=await fetch("/api/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({user:$("#lu").value,pass:$("#lp").value})});
+  if(r.status===401){m.textContent="Wrong username or password.";return}
+  if(!r.ok){let e="";try{e=(await r.json()).error}catch(x){}m.textContent=e||"Login failed ("+r.status+"). Check the setup steps.";return}
+  const j=await r.json();TOKMEM=j.token;try{localStorage.setItem("dj_token",j.token)}catch(x){}start()}
+ catch(e){m.textContent="Could not reach the server. Check your connection."}}
+function signOut(){try{localStorage.removeItem("dj_token")}catch(e){}TOKMEM=null;location.reload()}
+function exportData(){const b=new Blob([JSON.stringify({trading:S.trading,investing:S.investing,deleted:S.deleted})],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="desk-journal-backup-"+TODAY+".json";a.click()}
+async function importData(f){if(!f||!confirm("Merge this backup into your journal?"))return;try{const d=JSON.parse(await f.text());if(!d.trading||!d.investing)throw 0;mergeIn(d);await persist();R()}catch(e){alert("That file is not a valid backup.")}}
+const toSrc=v=>v instanceof Blob?URL.createObjectURL(v):v;
+async function openT(id){DT=A().trades.find(t=>t.id===id);DU={};
+ for(const n of Object.values(DT.imgs||{}).flat()){if(typeof n==="string"&&n.startsWith("data:")){DU[n]=n;continue}
+  let v=await kvGet("img:"+n);
+  if(!v&&TOK()){try{const r=await api("/api/image?name="+encodeURIComponent(n));if(r.ok){v=await r.blob();await kvSet("img:"+n,v)}}catch(e){}}
+  if(v)DU[n]=toSrc(v)}
+ S.view="detail";R();window.scrollTo(0,0)}
+async function delT(){if(!confirm("Delete this trade permanently?"))return;S.deleted.push(DT.id);A().trades=A().trades.filter(t=>t.id!==DT.id);await persist();S.view="dash";R()}
+function detail(){const t=DT,im=k=>`<div class="thumbs">${((t.imgs||{})[k]||[]).map(p=>DU[p]?`<img src="${DU[p]}" alt="Chart screenshot">`:`<div class="mut">Image unavailable offline</div>`).join("")}</div>`;
+ return head()+`<div class="top"><h2 style="margin:0">${esc(t.inst)} · ${t.date}</h2><div class="row" style="flex:none"><button class="btn alt sm" onclick="S.view='dash';R()">Back</button><button class="btn alt sm" onclick="delT()">Delete</button></div></div>
+ <div class="card"><div class="kpi"><div><div class="mut">Net P&amp;L</div><b class="big ${cls(t.net)}">${money(t.net)}</b></div><div><div class="mut">Risk to reward</div><b class="big">1 : ${t.rr}</b></div><div><div class="mut">Focus</div><b class="big">${t.focus}%</b></div></div>
+ <p class="mut">${(t.feel||[]).join(", ")||"No feelings logged"} · ${t.planned?"Planned before open":"Not pre-planned"} · ${t.followed?"Followed plan":"Plan broken"}</p></div>
+ <div class="card"><h3 style="margin-top:0">Higher timeframe</h3><div style="white-space:pre-wrap">${esc(t.htf)}</div>${im("htfI")}
+ <h3>Lower timeframe entry</h3><div style="white-space:pre-wrap">${esc(t.ltf)}</div>${im("ltfI")}
+ ${t.sl?`<h3>Corrected trade</h3><div style="white-space:pre-wrap">${esc(t.corr)}</div>${im("corrI")}`:""}
+ <h3>Price action</h3><div style="white-space:pre-wrap">${esc(t.price)}</div></div>`}
+async function start(){S.view="home";R();syncNow()}
+async function boot(){try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+ const dr=await kvGet("draft");if(dr&&dr.W)DRF=dr;
+ const d=await kvGet("state");
+ if(d){S.trading=d.trading||S.trading;S.investing=d.investing||S.investing;S.acct=d.acct||"trading";S.deleted=d.deleted||[];S.pend=d.pend||[]}
+ ["trading","investing"].forEach(k=>{S[k].rules=S[k].rules||[]});
+ if(!TOK()){S.view="auth";R();return}
+ start()}
+boot();
+</script></body></html>
